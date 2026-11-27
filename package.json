@@ -1,0 +1,35 @@
+{
+  "name": "motif",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Chess opening repertoire trainer (PWA) with optional passphrase-based cross-device sync.",
+  "license": "MIT",
+  "author": "Ronei Leonel",
+  "homepage": "https://github.com/rsljr/motif#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rsljr/motif.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rsljr/motif/issues"
+  },
+  "keywords": [
+    "chess",
+    "openings",
+    "repertoire",
+    "spaced-repetition",
+    "fsrs",
+    "pwa",
+    "netlify"
+  ],
+  "scripts": {
+    "build": "python3 build_motif.py",
+    "test": "MOTIF_KEY=test-pass node test/test_sync.mjs && node test/test_boot.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.7"
+  },
+  "devDependencies": {
+    "jsdom": "^30.1.3"
+  }
+}

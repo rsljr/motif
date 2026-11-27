@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# netlify local link + cache
+.netlify/
+
+# local env / secrets (MOTIF_KEY lives in the Netlify dashboard, never in the repo)
+.env
+.env.*
+
+# packaging artifacts
+*.zip
+
+# os / editor cruft
+.DS_Store
+*.log
+Thumbs.db

@@ -1,0 +1,21 @@
+[build]
+  # deploy/ is committed pre-built, so there is no site build step.
+  # `npm install` here guarantees the sync function's dependency (@netlify/blobs)
+  # is present when Netlify bundles functions (important for one-click deploys).
+  publish = "deploy"
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["shared/**"]
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Prompts for the sync passphrase during "Deploy to Netlify" one-click setup.
+# You can also add/change it later in Site configuration -> Environment variables.
+[template.environment]
+  MOTIF_KEY = "Passphrase that protects cross-device sync (use four random words). Leave blank to run without sync."
